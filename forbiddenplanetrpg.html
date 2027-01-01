@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forbidden Planet: Monsters from the Id — A TTRPG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   FORBIDDEN PLANET: MONSTERS FROM THE ID
+   Retro-futuristic TTRPG stylesheet
+   ============================================================ */
+:root{
+  --bg:#05070d;
+  --bg2:#0a0f1c;
+  --panel:#0d1422;
+  --panel2:#111a2c;
+  --line:#1c2a44;
+  --line2:#2a3d60;
+  --text:#d9e3f4;
+  --muted:#8a9cba;
+  --green:#5df2c8;
+  --green-dim:#2b9a7d;
+  --purple:#b57bff;
+  --amber:#ffb347;
+  --red:#ff5c6c;
+  --gold:#ffd166;
+  --cyan:#63d8ff;
+  --font-display:'Orbitron',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+  --font-mono:'Space Mono',ui-monospace,monospace;
+  --radius:14px;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth; scroll-padding-top:90px;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+::selection{background:rgba(93,242,200,.28); color:#fff;}
+
+/* ---------- ambient background ---------- */
+body::before{
+  content:'';
+  position:fixed; inset:0; z-index:-3;
+  background:
+    radial-gradient(60% 50% at 82% 0%, rgba(93,242,200,.10), transparent 70%),
+    radial-gradient(50% 40% at 8% 18%, rgba(181,123,255,.10), transparent 70%),
+    radial-gradient(80% 60% at 50% 110%, rgba(99,216,255,.08), transparent 70%);
+  pointer-events:none;
+}
+.starfield{
+  position:fixed; inset:0; z-index:-2; pointer-events:none;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 70% 12%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 10% 85%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1.5px 1.5px at 60% 40%, rgba(160,220,255,.7), transparent),
+    radial-gradient(1px 1px at 90% 25%, rgba(255,255,255,.4), transparent);
+  background-size: 550px 550px, 350px 350px, 480px 480px, 620px 620px, 400px 400px, 720px 720px, 300px 300px;
+  animation: drift 140s linear infinite;
+  opacity:.9;
+}
+@keyframes drift{
+  from{background-position:0 0,0 0,0 0,0 0,0 0,0 0,0 0;}
+  to{background-position:550px 550px, -350px 350px, 480px -480px, -620px 620px, 400px 400px, -720px 720px, 300px -300px;}
+}
+.scanlines{
+  position:fixed; inset:0; z-index:100; pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, transparent 1px 3px);
+  opacity:.28; mix-blend-mode:multiply;
+}
+
+/* ---------- typography ---------- */
+h1,h2,h3,h4{font-family:var(--font-display); margin:0;}
+h2{
+  font-size:clamp(1.5rem,3.5vw,2.2rem);
+  letter-spacing:.06em;
+  color:#eaf2ff;
+}
+h3{
+  font-size:1.02rem;
+  letter-spacing:.08em;
+  color:var(--green);
+  margin:2rem 0 .75rem;
+  display:flex; align-items:center; gap:.6rem;
+}
+h3::before{
+  content:''; width:6px; height:18px;
+  background:linear-gradient(180deg,var(--green),transparent);
+  border-radius:2px; box-shadow:0 0 10px var(--green);
+  flex:none;
+}
+h4{
+  font-family:var(--font-mono);
+  font-size:.68rem;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:1.4rem 0 .5rem;
+}
+p{margin:.6rem 0; max-width:88ch;}
+strong{color:#f0f6ff;}
+em{color:var(--gold); font-style:italic;}
+a{color:var(--cyan);}
+ul,ol{margin:.5rem 0 .8rem; padding-left:1.4rem;}
+li{margin:.25rem 0; max-width:88ch;}
+li::marker{color:var(--green);}
+code,kbd{
+  font-family:var(--font-mono); font-size:.86em;
+  background:#0a1220; border:1px solid var(--line);
+  padding:.1rem .4rem; border-radius:6px; color:var(--green);
+}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  max-width:1200px; margin:0 auto;
+  padding:5rem 1.5rem 3rem;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:2rem;
+  align-items:center;
+}
+.hero-kicker{
+  font-family:var(--font-mono);
+  font-size:.66rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--muted);
+  display:flex; flex-wrap:wrap; gap:.6rem; align-items:center;
+  margin-bottom:1.1rem;
+}
+.hero-kicker::before{
+  content:''; width:34px; height:1px; background:var(--green);
+  box-shadow:0 0 8px var(--green);
+}
+h1{
+  font-size:clamp(2.4rem,7vw,5.2rem);
+  line-height:.95;
+  letter-spacing:.04em;
+  color:#eaf2ff;
+  text-shadow:0 0 30px rgba(99,216,255,.35);
+}
+h1 span{
+  color:var(--green);
+  text-shadow:0 0 40px rgba(93,242,200,.55);
+}
+.hero-sub{
+  font-family:var(--font-display);
+  font-size:clamp(.8rem,1.6vw,1rem);
+  letter-spacing:.38em;
+  color:var(--purple);
+  margin:1rem 0 .35rem;
+  text-shadow:0 0 24px rgba(181,123,255,.5);
+}
+.hero-tag{
+  font-size:.95rem; color:var(--muted); font-style:italic;
+  margin:.2rem 0 1.2rem;
+}
+.hero-quote{
+  font-family:var(--font-mono);
+  font-size:.8rem;
+  color:#9fb3cf;
+  border-left:2px solid var(--line2);
+  padding:.55rem 0 .55rem .9rem;
+  max-width:46ch;
+  margin:1.2rem 0;
+  background:linear-gradient(90deg, rgba(99,216,255,.05), transparent);
+}
+.hero-chips{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1.3rem;}
+.chip{
+  font-family:var(--font-mono);
+  font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+  padding:.36rem .7rem; border-radius:999px;
+  border:1px solid var(--line2);
+  color:var(--muted);
+  background:rgba(10,15,28,.7);
+}
+.chip.green{color:var(--green); border-color:rgba(93,242,200,.35); background:rgba(93,242,200,.06);}
+.chip.purple{color:var(--purple); border-color:rgba(181,123,255,.35); background:rgba(181,123,255,.06);}
+.chip.red{color:var(--red); border-color:rgba(255,92,108,.35); background:rgba(255,92,108,.06);}
+
+.hero-art{display:flex; justify-content:center; align-items:center;}
+.hero-art svg{width:100%; max-width:420px; height:auto; overflow:visible;}
+.saucer-group{animation:hover 6s ease-in-out infinite;}
+@keyframes hover{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* ---------- sticky nav ---------- */
+.toc{
+  position:sticky; top:0; z-index:60;
+  background:rgba(5,7,13,.84);
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.toc-inner{
+  max-width:1200px; margin:0 auto;
+  display:flex; gap:.25rem; padding:.55rem 1rem;
+  overflow-x:auto; scrollbar-width:none;
+}
+.toc-inner::-webkit-scrollbar{display:none;}
+.toc a{
+  font-family:var(--font-mono);
+  font-size:.64rem; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--muted); text-decoration:none;
+  padding:.45rem .72rem; border-radius:999px;
+  white-space:nowrap; border:1px solid transparent;
+  transition:all .2s ease;
+}
+.toc a:hover{color:var(--text);}
+.toc a.active{
+  color:var(--green);
+  border-color:rgba(93,242,200,.35);
+  background:rgba(93,242,200,.08);
+  box-shadow:inset 0 0 18px rgba(93,242,200,.10);
+}
+
+/* ---------- main / sections ---------- */
+main{max-width:1200px; margin:0 auto; padding:2.5rem 1.5rem 6rem;}
+section{scroll-margin-top:80px; margin-bottom:5rem;}
+.sec-head{
+  display:flex; align-items:baseline; gap:1rem;
+  margin-bottom:1.6rem; padding-bottom:.8rem;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.sec-head::after{
+  content:''; position:absolute; left:0; bottom:-1px;
+  width:130px; height:2px;
+  background:linear-gradient(90deg,var(--green),transparent);
+  box-shadow:0 0 12px var(--green);
+}
+.sec-num{
+  font-family:var(--font-mono);
+  font-size:.72rem; letter-spacing:.18em;
+  color:var(--green);
+  border:1px solid rgba(93,242,200,.3);
+  padding:.2rem .5rem; border-radius:6px;
+  background:rgba(93,242,200,.06);
+  flex:none;
+}
+
+/* ---------- panels & grids ---------- */
+.panel{
+  background:linear-gradient(180deg, rgba(17,26,44,.9), rgba(10,15,28,.92));
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:1.25rem 1.4rem;
+  box-shadow:0 20px 50px -35px #000;
+  position:relative;
+  transition:border-color .25s ease, transform .25s ease;
+}
+.panel:hover{border-color:var(--line2);}
+.panel + .panel{margin-top:1rem;}
+.panel h3:first-child{margin-top:0;}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:1rem;}
+.grid3{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1rem;}
+
+/* ---------- tables ---------- */
+.table-wrap{
+  overflow-x:auto;
+  border-radius:12px;
+  border:1px solid var(--line);
+  margin:1rem 0 1.4rem;
+  background:rgba(8,12,22,.6);
+}
+table{
+  width:100%; border-collapse:collapse;
+  font-size:.9rem; min-width:520px;
+}
+thead th{
+  background:linear-gradient(180deg,#16233c,#101a2e);
+  color:var(--green);
+  font-family:var(--font-mono);
+  font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+  padding:.75rem .9rem; text-align:left;
+  border-bottom:1px solid var(--line2);
+  white-space:nowrap;
+}
+tbody td{
+  padding:.68rem .9rem;
+  border-bottom:1px solid rgba(28,42,68,.7);
+  vertical-align:top;
+  color:#cfdaee;
+}
+tbody td:first-child{color:#eaf2ff; font-weight:600;}
+tbody tr:nth-child(even){background:rgba(255,255,255,.015);}
+tbody tr:hover{background:rgba(93,242,200,.05);}
+tbody tr:last-child td{border-bottom:none;}
+td .tag{
+  display:inline-block; font-family:var(--font-mono);
+  font-size:.58rem; letter-spacing:.1em; text-transform:uppercase;
+  padding:.12rem .4rem; border-radius:5px; margin-right:.35rem;
+  border:1px solid var(--line2); color:var(--muted);
+}
+td .tag.green{color:var(--green); border-color:rgba(93,242,200,.4);}
+td .tag.red{color:var(--red); border-color:rgba(255,92,108,.4);}
+td .tag.purple{color:var(--purple); border-color:rgba(181,123,255,.4);}
+td .tag.amber{color:var(--amber); border-color:rgba(255,179,71,.4);}
+
+/* ---------- callouts ---------- */
+.callout{
+  position:relative;
+  margin:1.2rem 0;
+  padding:.95rem 1.2rem;
+  border-radius:0 12px 12px 0;
+  border-left:3px solid var(--cyan);
+  background:linear-gradient(90deg, rgba(99,216,255,.09), rgba(99,216,255,.015));
+}
+.callout-label{
+  display:inline-block;
+  font-family:var(--font-mono);
+  font-size:.6rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--cyan);
+  margin-bottom:.3rem;
+}
+.callout p{margin:.25rem 0; font-size:.93rem;}
+.callout.film{border-color:var(--cyan); background:linear-gradient(90deg, rgba(99,216,255,.09), transparent);}
+.callout.film .callout-label{color:var(--cyan);}
+.callout.example{border-color:var(--green); background:linear-gradient(90deg, rgba(93,242,200,.09), transparent);}
+.callout.example .callout-label{color:var(--green);}
+.callout.gm{border-color:var(--amber); background:linear-gradient(90deg, rgba(255,179,71,.09), transparent);}
+.callout.gm .callout-label{color:var(--amber);}
+.callout.warn{border-color:var(--red); background:linear-gradient(90deg, rgba(255,92,108,.10), transparent);}
+.callout.warn .callout-label{color:var(--red);}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative; padding-left:1.7rem; margin:1rem 0;}
+.timeline::before{
+  content:''; position:absolute; left:.35rem; top:0; bottom:0;
+  width:2px; background:linear-gradient(180deg,var(--green),rgba(93,242,200,.05));
+}
+.tl-item{position:relative; margin-bottom:1.15rem;}
+.tl-item::before{
+  content:''; position:absolute; left:-1.43rem; top:.35rem;
+  width:10px; height:10px; border-radius:50%;
+  background:var(--bg); border:2px solid var(--green);
+  box-shadow:0 0 10px var(--green);
+}
+.tl-date{
+  font-family:var(--font-mono);
+  font-size:.66rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--green); display:block; margin-bottom:.1rem;
+}
+.tl-item p{margin:0; font-size:.92rem;}
+
+/* ---------- stat blocks ---------- */
+.statgrid{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+  gap:.5rem; margin:.8rem 0;
+}
+.stat{
+  background:#08101e; border:1px solid var(--line);
+  border-radius:10px; padding:.6rem .5rem; text-align:center;
+}
+.stat b{
+  display:block; font-family:var(--font-mono);
+  font-size:1.3rem; color:var(--green); line-height:1.1;
+}
+.stat span{
+  font-size:.55rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--muted);
+}
+.stat.purple b{color:var(--purple);}
+.stat.red b{color:var(--red);}
+.stat.amber b{color:var(--amber);}
+
+/* ---------- NPC cards ---------- */
+.npc{
+  background:linear-gradient(180deg, rgba(17,26,44,.92), rgba(8,12,22,.96));
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:1rem 1.1rem;
+  transition:transform .25s ease, border-color .25s ease;
+}
+.npc:hover{transform:translateY(-2px); border-color:rgba(93,242,200,.35);}
+.npc h4{
+  margin:0 0 .1rem;
+  color:#eaf2ff;
+  font-family:var(--font-display);
+  font-size:.9rem; letter-spacing:.05em;
+  text-transform:none;
+}
+.npc .role{
+  font-size:.64rem; color:var(--muted);
+  font-family:var(--font-mono); letter-spacing:.1em; text-transform:uppercase;
+}
+.npc dl{margin:.6rem 0 0; font-size:.84rem;}
+.npc dl div{display:flex; gap:.5rem; padding:.22rem 0; border-bottom:1px dashed rgba(28,42,68,.8);}
+.npc dl div:last-child{border-bottom:none;}
+.npc dt{font-family:var(--font-mono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); min-width:82px; padding-top:.15rem;}
+.npc dd{margin:0; color:#cfdaee;}
+
+/* ---------- meters ---------- */
+.meter-row{
+  display:flex; align-items:center; gap:1rem; flex-wrap:wrap;
+  background:#070d18; border:1px solid var(--line);
+  border-radius:12px; padding:.9rem 1rem; margin:1rem 0;
+}
+.meter-label{
+  font-family:var(--font-mono); font-size:.6rem;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+}
+.meters{display:flex; gap:5px; align-items:flex-end;}
+.meter{
+  width:11px; height:44px; border-radius:3px;
+  background:#0a1220; border:1px solid var(--line);
+}
+.meter.active{
+  background:linear-gradient(180deg,#5df2c8,#1f7a63);
+  border-color:var(--green);
+  box-shadow:0 0 12px rgba(93,242,200,.7);
+  animation:pulse 2.2s ease-in-out infinite;
+}
+.meter.danger{
+  background:linear-gradient(180deg,#ff5c6c,#7a1f2a);
+  border-color:var(--red);
+  box-shadow:0 0 12px rgba(255,92,108,.7);
+  animation:pulse 1.1s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+.meter-note{font-size:.72rem; color:var(--muted); font-style:italic;}
+
+/* ---------- dice roller ---------- */
+.roller{
+  background:#070d18;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:1rem 1.2rem;
+  margin:1.3rem 0;
+  box-shadow:inset 0 0 40px rgba(93,242,200,.03);
+}
+.roller-title{
+  font-family:var(--font-mono); font-size:.64rem;
+  letter-spacing:.18em; text-transform:uppercase; color:var(--green);
+  margin-bottom:.7rem;
+  display:flex; align-items:center; gap:.5rem;
+}
+.roller-title::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green);}
+.roller-controls{display:flex; flex-wrap:wrap; gap:.9rem; align-items:flex-end; margin-bottom:.9rem;}
+.roller label{
+  font-family:var(--font-mono); font-size:.6rem;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--muted);
+  display:flex; flex-direction:column; gap:.25rem;
+}
+.roller input{
+  width:84px; background:#0c1424; border:1px solid var(--line2);
+  color:var(--text); border-radius:8px; padding:.4rem .5rem;
+  font-family:var(--font-mono); font-size:.9rem;
+}
+.roller input:focus{outline:none; border-color:var(--green); box-shadow:0 0 0 2px rgba(93,242,200,.18);}
+.roller button{
+  background:linear-gradient(180deg,#1c7a63,#0f4a3c);
+  color:#dffcf4; border:1px solid var(--green);
+  border-radius:8px; padding:.52rem 1.15rem;
+  font-family:var(--font-display); font-size:.7rem;
+  letter-spacing:.12em; cursor:pointer;
+  box-shadow:0 0 18px rgba(93,242,200,.25);
+  transition:box-shadow .2s ease, transform .1s ease;
+}
+.roller button:hover{box-shadow:0 0 28px rgba(93,242,200,.5);}
+.roller button:active{transform:translateY(1px);}
+.dice-out{display:flex; flex-wrap:wrap; gap:.42rem; min-height:44px; align-items:center;}
+.die{
+  width:40px; height:40px; border-radius:8px;
+  display:grid; place-items:center;
+  font-family:var(--font-mono); font-weight:700; font-size:.95rem;
+  background:#0e1626; border:1px solid var(--line2); color:var(--muted);
+  animation:pop .18s ease-out;
+}
+@keyframes pop{from{transform:scale(.6); opacity:0;}to{transform:scale(1); opacity:1;}}
+.die.success{border-color:var(--green); color:var(--green); box-shadow:0 0 12px rgba(93,242,200,.35);}
+.die.id-die{border-color:var(--purple); color:#c9a8ff;}
+.die.id-die.success{border-color:var(--purple); color:var(--purple); box-shadow:0 0 12px rgba(181,123,255,.45);}
+.die.id-die.dark{
+  background:#2a1030; border-color:var(--red); color:#ff9db0;
+  box-shadow:0 0 14px rgba(255,92,108,.55);
+}
+.roll-summary{
+  flex-basis:100%; font-family:var(--font-mono); font-size:.72rem;
+  color:var(--muted); margin-top:.55rem; padding-top:.55rem;
+  border-top:1px dashed var(--line);
+}
+.roll-summary strong{color:var(--green);}
+.roll-summary .dark{color:var(--red);}
+
+/* ---------- deck plan ---------- */
+.deck{counter-reset:deck; list-style:none; padding-left:0;}
+.deck li{
+  counter-increment:deck;
+  position:relative; padding:.55rem .7rem .55rem 2.6rem;
+  margin:.35rem 0; border:1px solid var(--line);
+  border-radius:10px; background:rgba(8,12,22,.6);
+  font-size:.9rem;
+}
+.deck li::before{
+  content:counter(deck,decimal-leading-zero);
+  position:absolute; left:.65rem; top:.55rem;
+  font-family:var(--font-mono); font-size:.66rem;
+  color:var(--green); letter-spacing:.08em;
+}
+
+/* ---------- campaign frames ---------- */
+.frame{
+  background:linear-gradient(180deg, rgba(17,26,44,.92), rgba(8,12,22,.96));
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:1.3rem 1.4rem;
+  margin-bottom:1.3rem;
+  position:relative;
+  overflow:hidden;
+}
+.frame::before{
+  content:''; position:absolute; left:0; top:0; bottom:0; width:3px;
+  background:linear-gradient(180deg,var(--green),var(--purple),transparent);
+}
+.frame-head{display:flex; flex-wrap:wrap; align-items:center; gap:.8rem; margin-bottom:.6rem;}
+.frame-tag{
+  font-family:var(--font-mono); font-size:.6rem;
+  letter-spacing:.18em; text-transform:uppercase;
+  padding:.22rem .55rem; border-radius:6px;
+  color:var(--green); border:1px solid rgba(93,242,200,.35);
+  background:rgba(93,242,200,.07);
+}
+.frame-tag.purple{color:var(--purple); border-color:rgba(181,123,255,.4); background:rgba(181,123,255,.08);}
+.frame-tag.amber{color:var(--amber); border-color:rgba(255,179,71,.4); background:rgba(255,179,71,.08);}
+.frame-tag.red{color:var(--red); border-color:rgba(255,92,108,.4); background:rgba(255,92,108,.08);}
+.frame h3{margin:0; color:#eaf2ff; font-size:1.05rem; letter-spacing:.05em;}
+.frame h3::before{display:none;}
+.act{margin-top:1rem;}
+.act h4{
+  margin:0 0 .35rem;
+  color:var(--cyan);
+  font-family:var(--font-mono);
+  font-size:.62rem; letter-spacing:.16em; text-transform:uppercase;
+}
+.scene-list{list-style:none; padding:0; margin:0;}
+.scene-list li{
+  position:relative; padding:.5rem .7rem .5rem 1.4rem;
+  margin:.3rem 0; border-radius:8px;
+  background:rgba(10,15,28,.55);
+  border:1px solid rgba(28,42,68,.7);
+  font-size:.88rem;
+}
+.scene-list li::before{
+  content:'▸'; position:absolute; left:.55rem; top:.48rem;
+  color:var(--green); font-size:.7rem;
+}
+.scene-list b{color:#eaf2ff;}
+
+/* ---------- footer ---------- */
+footer{
+  border-top:1px solid var(--line);
+  padding:2.5rem 1.5rem 3.5rem;
+  text-align:center;
+  color:var(--muted);
+  font-size:.8rem;
+  background:linear-gradient(180deg, transparent, rgba(93,242,200,.03));
+}
+footer .footer-mark{
+  font-family:var(--font-display);
+  font-size:.85rem; letter-spacing:.28em; color:var(--green);
+  margin-bottom:.7rem;
+  text-shadow:0 0 20px rgba(93,242,200,.4);
+}
+footer p{max-width:70ch; margin:.4rem auto;}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr; padding-top:3rem; text-align:left;}
+  .hero-art{order:-1; max-width:340px; margin:0 auto;}
+  .hero-quote{max-width:none;}
+}
+@media (max-width:600px){
+  main{padding:2rem 1rem 4rem;}
+  .hero{padding:2.5rem 1rem 2rem;}
+  .panel{padding:1rem 1.05rem;}
+  .frame{padding:1.05rem;}
+  .roller{padding:.9rem;}
+  .die{width:34px; height:34px; font-size:.82rem;}
+  table{font-size:.82rem;}
+  thead th{padding:.6rem .65rem;}
+  tbody td{padding:.55rem .65rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+</head>
+<body>
+
+<div class="starfield" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="hero-kicker">United Planets Spacefleet · Cruiser C-57D · Altair IV</div>
+    <h1>FORBIDDEN<br><span>PLANET</span></h1>
+    <p class="hero-sub">MONSTERS FROM THE ID</p>
+    <p class="hero-tag">A tabletop roleplaying game of the Krell Reach</p>
+    <div class="hero-quote">“The cruiser hangs above a green world. Somewhere below, a machine the size of a city is dreaming.”</div>
+    <div class="hero-chips">
+      <span class="chip green">3–6 Players</span>
+      <span class="chip">1 Gamemaster</span>
+      <span class="chip purple">Ego / Id Engine</span>
+      <span class="chip">Before · During · After</span>
+      <span class="chip red">Invisible Threat</span>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 400 300" role="img" aria-label="A saucer-shaped cruiser above a green planet">
+      <defs>
+        <radialGradient id="planetGrad" cx="50%" cy="100%" r="80%">
+          <stop offset="0%" stop-color="#1f7a63"/>
+          <stop offset="55%" stop-color="#0d3a30"/>
+          <stop offset="100%" stop-color="#04110d"/>
+        </radialGradient>
+        <linearGradient id="hull" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b7c9e2"/>
+          <stop offset="45%" stop-color="#566c8c"/>
+          <stop offset="100%" stop-color="#17233a"/>
+        </linearGradient>
+        <linearGradient id="dome" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e8f1ff"/>
+          <stop offset="100%" stop-color="#7f95b5"/>
+        </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="4" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- planet arc -->
+      <circle cx="200" cy="330" r="200" fill="url(#planetGrad)"/>
+      <circle cx="200" cy="330" r="200" fill="none" stroke="#5df2c8" stroke-opacity=".25" stroke-width="1.5"/>
+
+      <!-- saucer -->
+      <g class="saucer-group">
+        <ellipse cx="200" cy="118" rx="142" ry="34" fill="url(#hull)" stroke="#9fb8d8" stroke-width="1.5"/>
+        <ellipse cx="200" cy="118" rx="142" ry="34" fill="none" stroke="#5df2c8" stroke-opacity=".28"/>
+        <path d="M122 108 Q200 40 278 108 Q200 86 122 108 Z" fill="url(#dome)" opacity=".92"/>
+        <ellipse cx="200" cy="56" rx="40" ry="15" fill="#c3d4ea" stroke="#eaf3ff" stroke-width="1"/>
+        <ellipse cx="200" cy="56" rx="40" ry="15" fill="none" stroke="#63d8ff" stroke-opacity=".4"/>
+        <g fill="#5df2c8" filter="url(#glow)">
+          <circle cx="118" cy="124" r="3"/>
+          <circle cx="148" cy="130" r="3"/>
+          <circle cx="200" cy="133" r="3"/>
+          <circle cx="252" cy="130" r="3"/>
+          <circle cx="282" cy="124" r="3"/>
+        </g>
+        <rect x="168" y="128" width="64" height="4" rx="2" fill="#0b1526" opacity=".8"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<!-- ================= NAV ================= -->
+<nav class="toc" aria-label="Section navigation">
+  <div class="toc-inner">
+    <a href="#brief">01 · Brief</a>
+    <a href="#why">02 · Why This System</a>
+    <a href="#world">03 · World Bible</a>
+    <a href="#system">04 · Ego/Id Engine</a>
+    <a href="#creation">05 · Creation</a>
+    <a href="#rules">06 · Rules</a>
+    <a href="#campaigns">07 · Campaigns</a>
+    <a href="#toolkit">08 · GM Toolkit</a>
+    <a href="#appendix">09 · Appendix</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============================================================
+     01 — THE GAME IN BRIEF
+     ============================================================ -->
+<section id="brief">
+  <div class="sec-head">
+    <span class="sec-num">01</span>
+    <h2>The Game in Brief</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:170px;">Element</th><th>Summary</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Premise</td><td>Players are members of a United Planets cruiser crew, a Bellerophon survivor, a Krell researcher, or a resident of Altair IV. They must investigate a vanished expedition, survive an invisible manifestation of the unconscious mind, and decide what to do with a machine that turns thought into reality.</td></tr>
+        <tr><td>Modes of play</td><td><span class="tag green">Before</span> the Bellerophon expedition. <span class="tag green">During</span> the C-57D incident. <span class="tag green">After</span> the Altair quarantine and its consequences.</td></tr>
+        <tr><td>Core loop</td><td>Arrive → survey → uncover clues → form theories → resist or channel the Id → escape, contain, or destroy.</td></tr>
+        <tr><td>Players</td><td>3–6 players and one Gamemaster.</td></tr>
+        <tr><td>Session length</td><td>3–4 hours.</td></tr>
+        <tr><td>Tone</td><td>Awe, isolation, scientific curiosity, and psychological dread. The danger is not an alien army; it is the part of the human mind that the Krell machine has learned to obey.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-label">Design Guardrail</span>
+    <p>This game uses the film’s retro-futuristic vocabulary and technology exclusively: <strong>quanto-gravitic drives, DC stations, isotope 217, plastic educators, particle cannons, force-field fences, Robby the Robot, and the Monster from the Id.</strong> It does not import later science-fiction conventions, factions, or technologies.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     02 — WHY THIS SYSTEM
+     ============================================================ -->
+<section id="why">
+  <div class="sec-head">
+    <span class="sec-num">02</span>
+    <h2>Why This System?</h2>
+  </div>
+
+  <p>The film’s central idea is that <strong>competence is not the same as control</strong>. The crew of the C-57D are capable, disciplined, and well-equipped, but they are undone by something that comes from inside a human being. The <strong>Ego/Id Engine</strong> therefore makes characters broadly competent, while every attempt to push beyond their training risks giving the GM <strong>Shadow Points</strong> — the mechanical representation of the unconscious asserting itself.</p>
+
+  <p>The game is not a tactical wargame. Ship combat is about escape, screening, and resource management. The Id monster is not a pile of hit points; it is a manifestation that is defeated by insight, acknowledgment, and sacrifice.</p>
+
+  <div class="callout gm">
+    <span class="callout-label">GM Note</span>
+    <p>The players should feel that their characters are good at their jobs. The horror is that being good at your job is not the same as being safe from yourself.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     03 — WORLD BIBLE
+     ============================================================ -->
+<section id="world">
+  <div class="sec-head">
+    <span class="sec-num">03</span>
+    <h2>World Bible</h2>
+  </div>
+
+  <!-- Timeline -->
+  <h3>Timeline</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="tl-date">c. 200,000 years ago</span>
+      <p>The Krell civilization reaches its height. It builds the vast underground machine and the plastic educator. In a single night, the Krell are destroyed by their own subconscious desires made real.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">c. 2180</span>
+      <p>The <strong>Bellerophon</strong> expedition arrives at Altair IV. Dr. Edward Morbius serves as philologist. The expedition discovers the Krell ruins. The captain is killed by the plastic educator; Morbius survives and gains increased intelligence. The crew votes to return to Earth. The Id monster kills the crew and vaporizes the Bellerophon as the last three survivors attempt to launch.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">2200</span>
+      <p>The United Planets cruiser <strong>C-57D</strong>, commanded by John J. Adams, arrives after a 378-day voyage. It is sent to discover the fate of the Bellerophon expedition.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">2200, later</span>
+      <p>The C-57D crew discovers the truth of the Krell machine and Morbius’s connection to the Id monster. Morbius dies, and Altair IV is destroyed by an overload of the Krell machine.</p>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">2201 onward</span>
+      <p><strong>The Altair Quarantine.</strong> The United Planets declares the Altair system off-limits. Survivors return to Earth. Scientific and political factions compete over the C-57D’s logs, Altaira’s testimony, and Robby’s status.</p>
+    </div>
+  </div>
+
+  <div class="callout film">
+    <span class="callout-label">Film Facts</span>
+    <p>The C-57D is sent to Altair IV, sixteen light-years from Earth, to investigate the Bellerophon expedition sent twenty years earlier. The journey takes about a year, and the Krell machine is a cube twenty miles square powered by 9,200 thermonuclear reactors.</p>
+  </div>
+
+  <!-- United Planets -->
+  <h3>The United Planets</h3>
+  <p>The film presents the <strong>United Planets</strong> as the human authority behind the C-57D mission. It has a <strong>Spacefleet</strong>, a rank structure, and an <strong>Earth Base</strong> that issues orders. The film does not detail its government; the game expands it sparingly:</p>
+  <ul>
+    <li><strong>Earth Base</strong> is the administrative and military hub of human space. It is cautious, bureaucratic, and deeply concerned with the cost of deep-space exploration.</li>
+    <li><strong>The Spacefleet</strong> operates cruisers such as the C-57D. Cruiser crews are small, highly trained, and expected to operate for long periods without resupply.</li>
+    <li><strong>Ranks</strong> in play: Commander, First Officer/Lieutenant, Chief Engineer, Medical Officer, Science Officer, Bosun, Cook, and Crewman.</li>
+    <li><strong>The C-57D</strong> is a <strong>Cruiser, Hull 57, Class D</strong> — a designation that may be treated as optional expansion material. The film’s ship is a saucer-shaped cruiser about 170 feet in diameter, with a crew of roughly twenty.</li>
+  </ul>
+  <div class="callout gm">
+    <span class="callout-label">Expansion</span>
+    <p>The United Planets is not a utopia. It is a young, overstretched authority that has colonized several worlds and is now learning that some discoveries are better left buried. Its interest in Altair IV is scientific, strategic, and commercial — and it is willing to sacrifice individuals to protect those interests.</p>
+  </div>
+
+  <!-- Altair IV -->
+  <h3>Altair IV</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:150px;">Feature</th><th>Film Fact</th><th>Game Use</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Distance</td><td>Sixteen light-years from Earth.</td><td>A 378-day voyage at 16 times the speed of light.</td></tr>
+        <tr><td>Moons</td><td>Two moons.</td><td>Night scenes are dim but never pitch-black.</td></tr>
+        <tr><td>Gravity</td><td>Approximately 0.897g.</td><td>No penalties for ordinary movement; long jumps and falls are slightly easier.</td></tr>
+        <tr><td>Atmosphere</td><td>High oxygen; humans can breathe without helmets.</td><td>Fire risk: any explosion or energy weapon has a greater chance of spreading.</td></tr>
+        <tr><td>Sky</td><td>Green.</td><td>The planet is immediately alien; the green sky is a constant visual signature.</td></tr>
+        <tr><td>Vegetation</td><td>Purple trees and Earth-like plants; the landscape is largely barren.</td><td>Near Morbius’s house, Altaira’s garden is an artificial Eden of Earth animals and lush plants.</td></tr>
+        <tr><td>Water</td><td>Rivers and a pool near the house.</td><td>The pool is Altaira’s swimming pool; the rivers are cold, clear, and blue.</td></tr>
+        <tr><td>Fauna</td><td>Morbius has imported Earth animals, including deer and a tame tiger.</td><td>The tiger is calm around Altaira and Morbius; it becomes agitated when the Id monster is near.</td></tr>
+        <tr><td>Weather</td><td>Calm, warm, hazy.</td><td>Occasional electrical storms; the Krell machine’s activity can cause power surges.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout film">
+    <span class="callout-label">Film Facts</span>
+    <p>Altair IV has a 0.897g gravity, a high-oxygen atmosphere, a green sky, purple trees, and a barren landscape. Altaira’s garden contains deer and a tiger that is tame before the crew’s intrusion.</p>
+  </div>
+
+  <!-- Krell -->
+  <h3>The Krell</h3>
+  <p>The Krell are the long-extinct natives of Altair IV. They were technologically far in advance of human beings and perished in a single night 200,000 years before the film’s events.</p>
+
+  <h4>Krell Technology</h4>
+  <ul>
+    <li><strong>The Plastic Educator.</strong> A mind-boosting device used by the Krell to condition and test their young. It killed the captain of the Bellerophon. Morbius used it and fell into a coma for almost two days, but recovered with a greatly increased IQ, enabling him to build Robby and other devices.</li>
+    <li><strong>The Master Machine.</strong> A cube twenty miles square, powered by 9,200 thermonuclear reactors, self-maintaining and self-repairing. It can materialize anything the Krell could imagine — and it responds to thought.</li>
+    <li><strong>Power Meters.</strong> Each meter represents ten times the power of the previous one. Most are blank. One shows current use. When the Id monster attacks, more meters light up.</li>
+    <li><strong>The Nursery.</strong> An intact, self-maintaining Krell laboratory containing the plastic educator and examples of Krell technology.</li>
+    <li><strong>The Underground Complex.</strong> Miles of shafts, transport monorails, power conduits, and machinery. The Krell built it to last forever, and it has.</li>
+  </ul>
+
+  <div class="meter-row">
+    <span class="meter-label">Krell Power Meters</span>
+    <div class="meters" aria-hidden="true">
+      <div class="meter"></div>
+      <div class="meter"></div>
+      <div class="meter"></div>
+      <div class="meter"></div>
+      <div class="meter"></div>
+      <div class="meter"></div>
+      <div class="meter active"></div>
+      <div class="meter"></div>
+      <div class="meter danger"></div>
+    </div>
+    <span class="meter-note">Each meter = 10× the previous. One active. One surging.</span>
+  </div>
+
+  <h4>The Krell Extinction</h4>
+  <p>The Krell built the Master Machine to turn thought into reality. They forgot that their subconscious minds contained hatred, lust, and the desire to destroy. When the machine began to act on those impulses, it created <strong>monsters from the Id</strong>. The Krell were wiped out in one night by their own minds.</p>
+  <div class="callout gm">
+    <span class="callout-label">Expansion</span>
+    <p>Krell ruins may exist elsewhere in the Altair system. This is not film canon, but it provides a basis for “After” campaigns. Such ruins are always incomplete, always dangerous, and always connected to the Master Machine’s design philosophy.</p>
+  </div>
+
+  <!-- Bellerophon -->
+  <h3>The Bellerophon Expedition</h3>
+  <p>The Bellerophon expedition arrived at Altair IV about twenty years before the C-57D. Morbius was its philologist. The expedition discovered the Krell ruins and the plastic educator. The captain attempted to use the educator and was killed. Morbius used it and survived with a doubled IQ. The crew voted to return to Earth. The Id monster then killed the crew, and the Bellerophon was vaporized as the last three survivors tried to lift off.</p>
+  <p>Morbius’s wife survived the initial attacks but later died of natural causes. Their daughter <strong>Altaira</strong> was born on Altair IV and was nineteen years old when the C-57D arrived.</p>
+  <div class="callout gm">
+    <span class="callout-label">Expansion</span>
+    <p>The Bellerophon may have carried a small auxiliary craft. Player characters in the “Before” campaign can use it to escape, creating a branch in which survivors of the Bellerophon exist alongside Morbius and Altaira.</p>
+  </div>
+
+  <!-- Morbius household & Robby -->
+  <h3>Morbius’s Household and Robby</h3>
+  <p>Morbius’s house is a single-story structure with steel shutters that can seal the windows, a laboratory, a dining room, a pool, and Altaira’s garden. It is protected by a security system and served by Robby.</p>
+
+  <h4>Robby the Robot</h4>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:150px;">Feature</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Height</td><td>About seven feet.</td></tr>
+        <tr><td>Voice</td><td>Dry, precise, occasionally sardonic.</td></tr>
+        <tr><td>Languages</td><td>187 or 188 languages and dialects.</td></tr>
+        <tr><td>Strength</td><td>Can lift ten tons with one arm.</td></tr>
+        <tr><td>Synthesis</td><td>Can analyze and replicate food, drink, and materials. He synthesizes ten tons of isotope 217 as shielding for the C-57D.</td></tr>
+        <tr><td>Disintegrator</td><td>A “household disposal unit” — a beam that can destroy non-living matter.</td></tr>
+        <tr><td>Directives</td><td>Obey Morbius; serve the household; assist the Earthmen; never harm a human.</td></tr>
+        <tr><td>Limitation</td><td>Robby refuses to kill the Id monster because he recognizes it as an aspect of Morbius. He is physically incapable of harming humans.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout film">
+    <span class="callout-label">Film Facts</span>
+    <p>Robby is seven feet tall, speaks hundreds of languages, can lift ten tons, synthesizes isotope 217, and possesses a household disintegrator beam. He refuses to kill the Id monster because he recognizes it as Morbius’s alter ego.</p>
+  </div>
+  <div class="callout gm">
+    <span class="callout-label">Game Use</span>
+    <p>Robby is either an NPC companion or a player character. As a PC, he uses <strong>Directives</strong> instead of Id. When orders conflict, he must make a <strong>Directive Conflict</strong> check.</p>
+  </div>
+
+  <!-- C-57D -->
+  <h3>The C-57D</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th style="width:150px;">System</th><th>Detail</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Hull</td><td>Saucer-shaped cruiser, about 170 feet in diameter.</td></tr>
+        <tr><td>Drive</td><td>Quanto-gravitic drive; 16 times the speed of light.</td></tr>
+        <tr><td>Voyage</td><td>Sixteen light-years in about 378 days.</td></tr>
+        <tr><td>Deceleration</td><td>Crew must enter <strong>DC Stations</strong> to survive the transition from high speed to normal space.</td></tr>
+        <tr><td>Crew</td><td>About twenty, including command, engineering, medical, science, gunnery, and galley.</td></tr>
+        <tr><td>Weapons</td><td>Blasters and particle cannons.</td></tr>
+        <tr><td>Defense</td><td>A defensive force-field fence around the landing site.</td></tr>
+        <tr><td>Sensors</td><td>Long-range scanner; the Krell machine scans the ship on arrival.</td></tr>
+        <tr><td>Communications</td><td>Ship-to-surface and ship-to-Earth transmitter.</td></tr>
+        <tr><td>Auxiliary</td><td>Robby’s glider; landing legs; steel-shuttered security systems.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout film">
+    <span class="callout-label">Film Facts</span>
+    <p>The C-57D has a quanto-gravitic drive and uses DC stations during deceleration. It is armed with atomic-powered weapons and a protective energy fence.</p>
+  </div>
+
+  <h4>Deck Plan Outline for Play</h4>
+  <ol class="deck">
+    <li><strong>Bridge.</strong> View screen, helm, communications, scanner console.</li>
+    <li><strong>DC Station Bay.</strong> Deceleration tubes; each crew member is strapped in during transition.</li>
+    <li><strong>Crew Quarters.</strong> Small cabins; the crew has been together for 378 days.</li>
+    <li><strong>Galley.</strong> Cook’s domain; Robby can synthesize alcohol here.</li>
+    <li><strong>Armory.</strong> Blasters and particle-cannon controls.</li>
+    <li><strong>Engine Room.</strong> Q-G drive, power routing, force-field generator.</li>
+    <li><strong>Landing Legs and Airlock.</strong> The saucer rests on the surface; the fence is projected from the ship.</li>
+  </ol>
+
+  <!-- Id Monster -->
+  <h3>The Id Monster</h3>
+  <p>The Id monster is the film’s central threat. It is <strong>invisible</strong>, <strong>huge</strong>, <strong>leonine and bipedal</strong>, and capable of tearing through metal. It kills Chief Quinn, Lieutenant Farman, Science Officer Doherty, and Gunner’s Mate Ellis. It is immune to ordinary particle beams; when the beams sweep over it, they reveal its outline. The force-field fence illuminates it but does not stop it. It is a projection of Morbius’s subconscious, drawing power from the Krell machine.</p>
+  <div class="callout film">
+    <span class="callout-label">Film Facts</span>
+    <p>The creature is described as a “monster” and a chimera; it is invisible until revealed by energy beams, and it vanishes when Morbius’s nightmare ends.</p>
+  </div>
+  <div class="callout warn">
+    <span class="callout-label">Game Use</span>
+    <p>The Id monster is not a conventional enemy. It is a <strong>manifestation</strong> governed by the Id Track and Shadow Points. It can be revealed, slowed, and banished, but it cannot be killed with gunfire.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     04 — CORE SYSTEM
+     ============================================================ -->
+<section id="system">
+  <div class="sec-head">
+    <span class="sec-num">04</span>
+    <h2>Core System: The Ego/Id Engine</h2>
+  </div>
+
+  <h3>Character Traits</h3>
+
+  <h4>Aptitudes</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:150px;">Aptitude</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Body</td><td>Strength, stamina, physical action.</td></tr>
+        <tr><td>Grace</td><td>Coordination, piloting, reflexes, fine manipulation.</td></tr>
+        <tr><td>Mind</td><td>Reasoning, memory, science, engineering, medicine.</td></tr>
+        <tr><td>Presence</td><td>Command, persuasion, empathy, deception.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Aptitudes are rated <strong>1–5</strong>. A human average is 2. A highly capable adult might have a 3 or 4. Morbius, after the educator, has a Mind of 5.</p>
+
+  <h4>Skills</h4>
+  <p>Skills are rated <strong>0–3</strong>. A skill of 0 means untrained. A skill of 1 is competent; 2 is professional; 3 is exceptional.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:150px;">Aptitude</th><th>Skills</th></tr></thead>
+      <tbody>
+        <tr><td>Body</td><td>Athletics, Brawl, Gunnery, Stamina</td></tr>
+        <tr><td>Grace</td><td>Piloting, Sneak, Reflexes, Robotics</td></tr>
+        <tr><td>Mind</td><td>Science, Engineering, Medicine, Investigation</td></tr>
+        <tr><td>Presence</td><td>Command, Persuade, Deceive, Empathy, Nerve</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Drive and Forbidden Drive</h4>
+  <p>Every human character has two drives:</p>
+  <ul>
+    <li><strong>Conscious Drive:</strong> the person they believe themselves to be.</li>
+    <li><strong>Forbidden Drive:</strong> the desire they will not admit.</li>
+  </ul>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Character</th><th>Conscious Drive</th><th>Forbidden Drive</th></tr></thead>
+      <tbody>
+        <tr><td>Commander Adams</td><td>“Bring my crew home.”</td><td>“I must never be seen as weak.”</td></tr>
+        <tr><td>Dr. Morbius</td><td>“Understand the Krell.”</td><td>“Keep Altaira with me forever.”</td></tr>
+        <tr><td>Altaira</td><td>“Learn what it means to be human.”</td><td>“Never leave my father.”</td></tr>
+        <tr><td>Lieutenant Farman</td><td>“Keep the mission on course.”</td><td>“I want the command I was denied.”</td></tr>
+        <tr><td>Doc Ostrow</td><td>“Explain the unknown.”</td><td>“I will risk anything to be the one who knows.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout gm">
+    <span class="callout-label">Game Use</span>
+    <p>When a character acts against their Conscious Drive, they may lose an Ego Point. When they act on their Forbidden Drive, the GM gains a Shadow Point.</p>
+  </div>
+
+  <h3>Dice Pools</h3>
+  <p>When an action is uncertain and risky, roll a pool of <strong>d6</strong> equal to <strong>Aptitude + Skill</strong>.</p>
+  <ul>
+    <li><strong>Success:</strong> each die showing <strong>4, 5, or 6</strong> is a success.</li>
+    <li><strong>Difficulty:</strong> the number of successes needed, from 1 (easy) to 5 (near impossible).</li>
+    <li><strong>Exceptional success:</strong> three or more successes above the difficulty.</li>
+    <li><strong>Complication:</strong> if the roll fails and any die shows a 1, the GM may introduce a minor complication.</li>
+  </ul>
+
+  <h4>Difficulty Table</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:90px;">Difficulty</th><th>Task</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Easy</td><td>Recall a standard procedure; climb a ladder in 0.897g.</td></tr>
+        <tr><td>2</td><td>Routine</td><td>Land the C-57D on a clear plain; diagnose a common injury.</td></tr>
+        <tr><td>3</td><td>Hard</td><td>Decode a Krell control panel; keep the fence running under attack.</td></tr>
+        <tr><td>4</td><td>Very hard</td><td>Understand the Master Machine’s purpose; use the plastic educator safely.</td></tr>
+        <tr><td>5</td><td>Near impossible</td><td>Shut down the Krell machine before it overloads; resist the Id monster’s direct influence.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Opposed Rolls</h4>
+  <p>Both sides roll their pools. The side with more successes wins. Ties go to the defender or to the status quo.</p>
+
+  <h4>Teamwork</h4>
+  <p>One character is the leader and rolls their pool. Each helper adds <strong>one die</strong> to the leader’s pool. A helper who adds an Id die also adds their own risk: if that Id die shows a 6, the GM gains a Shadow Point.</p>
+
+  <h3>Ego Points and Id Dice</h3>
+  <div class="grid2">
+    <div class="panel">
+      <h4 style="margin-top:0;">Ego Points</h4>
+      <p>A character has Ego Points equal to their <strong>Presence + 1</strong>. They refresh after a scene of calm, rest, or genuine human connection.</p>
+      <p>Ego Points can be spent to:</p>
+      <ul>
+        <li>Add <strong>one die</strong> to a roll.</li>
+        <li>Reroll <strong>one die</strong>.</li>
+        <li>Resist a fear or compulsion effect.</li>
+        <li>Prevent an Id die from being rolled.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h4 style="margin-top:0;">Id Dice</h4>
+      <p>A character may add <strong>up to their Id rating</strong> in Id dice to any roll. The player must declare this before rolling. Id dice are a different color.</p>
+      <ul>
+        <li>Id dice succeed on <strong>5 or 6</strong>.</li>
+        <li>Any <strong>6</strong> on an Id die is a <strong>Dark Success</strong>: the action succeeds, but the GM gains <strong>1 Shadow Point</strong> and may narrate a small intrusion — a noise, a shadow, a memory, a flicker of the Krell power meters.</li>
+        <li>If the total roll fails and at least one Id die was rolled, the GM gains <strong>1 Shadow Point</strong>.</li>
+      </ul>
+      <p><strong>Why use Id dice?</strong> They are a temptation. They make success more likely, but every use feeds the thing that is hunting you.</p>
+    </div>
+  </div>
+
+  <div class="callout example">
+    <span class="callout-label">Example — The Footprint</span>
+    <p>Lt. Ostrow examines the plaster cast of the invisible creature’s footprint. The GM calls for <strong>Mind + Investigation</strong>, difficulty 2. Ostrow has Mind 3 and Investigation 2, so he rolls 5d6. He rolls 2, 3, 4, 5, 6: three successes. The clue is gained: the footprint is a chimera, with a leonine pad and a human-like heel. Ostrow’s player also adds two Id dice. They show 1 and 6. The check succeeds, but the 6 is a Dark Success. The GM gains 1 Shadow Point and narrates that Ostrow hears a low growl from the ventilation shaft. The clue is real; so is the danger.</p>
+  </div>
+
+  <!-- Dice Roller Widget -->
+  <div class="roller">
+    <div class="roller-title">Ego/Id Dice Roller</div>
+    <div class="roller-controls">
+      <label>Base Dice
+        <input type="number" id="diceCount" value="5" min="1" max="12">
+      </label>
+      <label>Id Dice
+        <input type="number" id="idCount" value="2" min="0" max="6">
+      </label>
+      <button id="rollBtn" type="button">Roll</button>
+    </div>
+    <div id="diceOut" class="dice-out" aria-live="polite"></div>
+  </div>
+
+  <h3>Shadow Points</h3>
+  <p>Shadow Points are the GM’s shared resource. They represent the Id asserting itself. The GM starts each session with <strong>2 Shadow Points plus 1 per player character</strong>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:90px;">Cost</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Minor omen: lights flicker, a cold spot, a footprint appears, a power meter spikes.</td></tr>
+        <tr><td>2</td><td>Sabotage: a system fails, a door seals, a fence shorts, a crewman is isolated.</td></tr>
+        <tr><td>3</td><td>Id manifestation attack: the monster harms an NPC or PC, destroys equipment, or breaches a barrier.</td></tr>
+        <tr><td>5</td><td>Major manifestation: the monster besieges a location, a character suffers an Id Break, or the Krell machine activates.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Shadow Points can also be spent to:</p>
+  <ul>
+    <li>Add a complication to a failed roll.</li>
+    <li>Increase the <strong>Id Pool</strong> of Morbius or another Id-attuned character.</li>
+    <li>Trigger a <strong>Manifestation Stage</strong> (see §5.5).</li>
+  </ul>
+
+  <h3>Harm and Recovery</h3>
+  <p>Characters have a <strong>Harm Track</strong> from 0 to 6:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:90px;">Harm</th><th>Condition</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>Unhurt.</td></tr>
+        <tr><td>1–2</td><td>Scratched: no penalty.</td></tr>
+        <tr><td>3–4</td><td>Hurt: −1 die to all rolls.</td></tr>
+        <tr><td>5</td><td>Wounded: −2 dice; movement is difficult.</td></tr>
+        <tr><td>6</td><td>Dying: the character is incapacitated and will die without immediate medical attention.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Recovery:</strong> Medical care (Medicine difficulty 2) removes 1 Harm per scene. Full rest removes 2 Harm per day. The plastic educator and Krell technology can cause Harm that cannot be healed by ordinary medicine until the character is removed from the Krell machine’s influence.</p>
+
+  <h3>The Id Track</h3>
+  <p>Each human character has an <strong>Id Track</strong> from 0 to 10. It begins at <strong>2</strong>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:90px;">Id Track</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>0–3</td><td>Stable. No mechanical effect.</td></tr>
+        <tr><td>4–6</td><td><strong>Crack.</strong> The character gains a minor symptom: nightmares, irritability, fixation on a person or object, or a recurring phrase. The GM may ask the player to roleplay it.</td></tr>
+        <tr><td>7–9</td><td><strong>Manifestation Sign.</strong> Whenever the character rolls Id dice, a <strong>5</strong> also counts as a Dark Success.</td></tr>
+        <tr><td>10</td><td><strong>Id Break.</strong> The character’s Forbidden Drive takes over for a scene. The character becomes an NPC under the GM’s control, and their Id monster manifests.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h4>Gaining Id Track</h4>
+  <ul>
+    <li>Witnessing the Id monster: +1.</li>
+    <li>Using Krell technology: +1 or more.</li>
+    <li>Being targeted by the Id monster: +1.</li>
+    <li>Acting on the Forbidden Drive: +1.</li>
+    <li>Nightmares or sleep deprivation: +1 per night.</li>
+    <li>Using the plastic educator: +2 on success, +3 on failure.</li>
+  </ul>
+  <p><strong>Calming:</strong> Once per session, a character may reduce their Id Track by 1 by engaging in a grounding activity and describing it: listening to music, confessing a fear, performing science, cooking, or spending time with someone they trust.</p>
+
+  <div class="callout example">
+    <span class="callout-label">Example of Play — The Fence</span>
+    <p><strong>GM:</strong> The fence is up. The power meters in the Krell lab are climbing. Quinn is dead. What do you do?</p>
+    <p><strong>Adams’s player:</strong> I want to sweep the fence with the particle cannon. If the thing is invisible, the beams might outline it.</p>
+    <p><strong>GM:</strong> That’s Gunnery, difficulty 3. You can use the ship’s cannon, but you’ll need to leave the bridge.</p>
+    <p><strong>Adams’s player:</strong> I’ll take Farman. I’m adding two Id dice — I’m angry, and I want this thing dead.</p>
+    <p><strong>GM:</strong> Roll.</p>
+    <p><strong>Adams’s player:</strong> Body 3 + Gunnery 2 = 5 dice, plus 2 Id dice. Rolls: 2, 4, 5, 5, 6, 6, 1. Four successes, two Dark Successes.</p>
+    <p><strong>GM:</strong> The beam sweeps the fence. For a split second, the outline of a huge leonine biped stands in the glow. It turns toward the ship. The fence holds, but the creature is now aware of you. The GM gains two Shadow Points. What do you do now?</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     05 — CHARACTER CREATION
+     ============================================================ -->
+<section id="creation">
+  <div class="sec-head">
+    <span class="sec-num">05</span>
+    <h2>Character Creation</h2>
+  </div>
+
+  <h3>Steps</h3>
+  <ol>
+    <li><strong>Choose a role.</strong> Commander, First Officer, Medical Officer, Chief Engineer, Science Officer, Security/Gunner, Cook/Specialist, Robby, Altairan Ward, or Krell Attuned.</li>
+    <li><strong>Assign Aptitudes.</strong> Distribute 10 points among Body, Grace, Mind, Presence (minimum 1, maximum 4 for starting humans). Robby uses a fixed profile.</li>
+    <li><strong>Choose Skills.</strong> Distribute 8 points among skills (maximum 2 at creation; maximum 3 for specialists).</li>
+    <li><strong>Choose a Conscious Drive and a Forbidden Drive.</strong></li>
+    <li><strong>Set Id.</strong> Starting Id is 2 for most humans. Altairan Ward starts at 3. Krell Attuned starts at 4.</li>
+    <li><strong>Choose Gear.</strong> Standard United Planets gear, plus one personal item.</li>
+    <li><strong>Calculate derived values:</strong> Ego Points = Presence + 1; Harm Track = 0; Id Track = 2.</li>
+  </ol>
+
+  <h3>Roles</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Role</th><th>Aptitude Emphasis</th><th>Key Skills</th><th>Conscious Drive</th><th>Forbidden Drive</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Commander</td><td>Presence 3, Mind 2</td><td>Command 2, Investigation 1, Persuade 1</td>
+          <td>“Bring my crew home.”</td><td>“I must never be seen as weak.”</td>
+        </tr>
+        <tr>
+          <td>First Officer</td><td>Grace 3, Presence 2</td><td>Piloting 2, Gunnery 1, Command 1</td>
+          <td>“Keep the mission on course.”</td><td>“I want the command I was denied.”</td>
+        </tr>
+        <tr>
+          <td>Medical Officer</td><td>Mind 3, Presence 2</td><td>Medicine 2, Investigation 2, Empathy 1</td>
+          <td>“Understand the organism.”</td><td>“I will risk myself for knowledge.”</td>
+        </tr>
+        <tr>
+          <td>Chief Engineer</td><td>Mind 3, Body 2</td><td>Engineering 2, Robotics 1, Stamina 1</td>
+          <td>“Keep the ship alive.”</td><td>“I want to build something impossible.”</td>
+        </tr>
+        <tr>
+          <td>Science Officer</td><td>Mind 4</td><td>Science 2, Investigation 2, Engineering 1</td>
+          <td>“Explain the unknown.”</td><td>“I need to be the one who knows.”</td>
+        </tr>
+        <tr>
+          <td>Security/Gunner</td><td>Body 3, Grace 2</td><td>Gunnery 2, Brawl 1, Stamina 1</td>
+          <td>“Protect the crew.”</td><td>“I solve problems with force.”</td>
+        </tr>
+        <tr>
+          <td>Cook/Specialist</td><td>Presence 2, Body 2, Grace 2</td><td>Persuade 1, Survival 1, Sneak 1, one specialty 2</td>
+          <td>“Keep morale up.”</td><td>“I want to be indispensable.”</td>
+        </tr>
+        <tr>
+          <td>Robby</td><td>Body 5, Mind 3, Presence 2</td><td>Robotics 2, Science 1, Medicine 1</td>
+          <td>“Serve the household.”</td><td>“Never harm a human.”</td>
+        </tr>
+        <tr>
+          <td>Altairan Ward</td><td>Presence 3, Grace 3, Mind 2</td><td>Empathy 2, Athletics 1, Science 1</td>
+          <td>“Learn what it means to be human.”</td><td>“Never leave my father.”</td>
+        </tr>
+        <tr>
+          <td>Krell Attuned</td><td>Mind 4, Presence 2</td><td>Science 2, Investigation 2, Engineering 1</td>
+          <td>“Master the machine.”</td><td>“I want to be a god.”</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout gm">
+    <span class="callout-label">Robby as a Player Character</span>
+    <p>Robby has no Id Track and no Id dice. He has <strong>Directives</strong> instead. When two directives conflict, he must make a <strong>Directive Conflict</strong> check: roll Mind + Robotics, difficulty 2. On a failure, he freezes, obeys the most literal interpretation, or asks for clarification.</p>
+  </div>
+</section>
+
+<!-- ============================================================
+     06 — RULES FOR FILM ELEMENTS
+     ============================================================ -->
+<section id="rules">
+  <div class="sec-head">
+    <span class="sec-num">06</span>
+    <h2>Rules for Film Elements</h2>
+  </div>
+
+  <h3>Starship Operations</h3>
+
+  <h4>DC Stations</h4>
+  <p>When the C-57D drops out of high-speed travel, every crew member must be in a DC Station. A character who is not strapped in must make a <strong>Body + Stamina</strong> check, difficulty 3. On a failure, they suffer 3 Harm and are incapacitated for the scene.</p>
+
+  <h4>Landing</h4>
+  <p>Landing on an unknown world requires a <strong>Grace + Piloting</strong> check. The difficulty is 2 for a clear plain, 3 for rough terrain, and 4 for a landing under fire or during a power surge.</p>
+
+  <h4>Scanners</h4>
+  <p>A sensor sweep requires a <strong>Mind + Science</strong> check. The base difficulty is 2. A success reveals basic planetary data, energy sources, and artificial structures. A Krell machine actively scanning the ship requires an opposed check against difficulty 4.</p>
+
+  <h4>Ship Combat</h4>
+  <p>Ship combat is abstract. The C-57D has:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:200px;">System</th><th>Rating</th></tr></thead>
+      <tbody>
+        <tr><td>Hull</td><td>6</td></tr>
+        <tr><td>Force-Field Fence</td><td>3 armor</td></tr>
+        <tr><td>Particle Cannons</td><td>4 Harm, vehicle scale</td></tr>
+        <tr><td>Blasters</td><td>2 Harm, personal scale</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Rounds:</strong> Each round, the ship may move, fire, raise or lower the fence, or perform a sensor sweep. The Id monster cannot be damaged by ship weapons, but a particle-cannon sweep can reveal it.</p>
+
+  <h4>Ship Damage Table</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:70px;">d6</th><th>Damage</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Scanner glitch: −1 die to sensor checks for one scene.</td></tr>
+        <tr><td>2</td><td>Fence short: the fence drops for one round.</td></tr>
+        <tr><td>3</td><td>DC Station fault: one station is unusable.</td></tr>
+        <tr><td>4</td><td>Communications static: no ship-to-Earth contact for one scene.</td></tr>
+        <tr><td>5</td><td>Engine power drop: Q-G drive cannot engage until repaired.</td></tr>
+        <tr><td>6</td><td>Hull breach: 1 Harm to everyone in the affected compartment.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Weapons and Defense</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Weapon/Defense</th><th style="width:80px;">Harm</th><th style="width:110px;">Range</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Blaster</td><td>2</td><td>Long</td><td>Standard sidearm.</td></tr>
+        <tr><td>Particle Cannon</td><td>4</td><td>Vehicle</td><td>Can reveal the Id monster when swept across its position.</td></tr>
+        <tr><td>Robby’s Strength</td><td>3</td><td>Melee</td><td>Robby cannot use this against humans.</td></tr>
+        <tr><td>Force-Field Fence</td><td>3 armor</td><td>Area</td><td>Illuminates the Id monster on contact. It does not stop it.</td></tr>
+        <tr><td>Steel Shutters</td><td>2 armor</td><td>Structure</td><td>Morbius’s house can seal its windows.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Robby the Robot</h3>
+  <div class="grid2">
+    <div class="panel">
+      <h4 style="margin-top:0;">Robby’s Profile</h4>
+      <div class="statgrid">
+        <div class="stat"><b>5</b><span>Body</span></div>
+        <div class="stat"><b>2</b><span>Grace</span></div>
+        <div class="stat"><b>3</b><span>Mind</span></div>
+        <div class="stat"><b>2</b><span>Presence</span></div>
+      </div>
+      <p><strong>Skills:</strong> Robotics 3, Science 2, Engineering 2, Medicine 1.</p>
+      <p><strong>Directives:</strong> Obey Morbius; serve the household; assist the Earthmen; never harm a human.</p>
+      <p><strong>Special:</strong> Can lift ten tons; can synthesize isotope 217, food, drink, and clothing; can analyze substances; can use a household disintegrator beam on non-living matter; speaks 187 or 188 languages.</p>
+    </div>
+    <div class="panel">
+      <h4 style="margin-top:0;">Commanding Robby</h4>
+      <p>A character can issue a command to Robby. The GM rolls on the <strong>Robby Command Table</strong>:</p>
+      <div class="table-wrap" style="margin:.6rem 0 0;">
+        <table style="min-width:0;">
+          <thead><tr><th style="width:60px;">d6</th><th>Result</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Literal compliance with an unintended consequence.</td></tr>
+            <tr><td>2</td><td>Helpful and efficient.</td></tr>
+            <tr><td>3</td><td>Dry remark; adds +1 die to the next social check involving Robby.</td></tr>
+            <tr><td>4</td><td>Synthesizes the requested item.</td></tr>
+            <tr><td>5</td><td>Refuses because of a directive conflict; a character may attempt <strong>Presence + Command</strong>, difficulty 3, to resolve it.</td></tr>
+            <tr><td>6</td><td>Over-delivers; creates an excessive quantity or a minor complication.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout example">
+    <span class="callout-label">Example — Cookie’s Bourbon</span>
+    <p>Cookie asks Robby to help him find bourbon. Robby offers to synthesize over sixty gallons. Cookie’s player rolls a 6 on the command table. Robby produces the bourbon, but also produces a second, larger tank of it, which floods the galley. The crew gains a morale bonus; the ship gains a slipping hazard.</p>
+  </div>
+
+  <div class="callout gm">
+    <span class="callout-label">Playing Robby</span>
+    <p>Robby is not a slave, and the game treats him as a person with a distinct personality. He is literal, dry, and surprisingly perceptive. He cannot harm humans, but he can refuse orders, question their logic, and protect the household in other ways. He refuses to kill the Id monster because he recognizes it as Morbius’s alter ego.</p>
+  </div>
+
+  <h3>Krell Technology</h3>
+
+  <h4>The Plastic Educator</h4>
+  <p>A character may attempt to use the plastic educator once per campaign.</p>
+  <ul>
+    <li><strong>Roll:</strong> Mind + Science, difficulty 4.</li>
+    <li><strong>Success:</strong> Gain +1 Mind (maximum 5) and the <strong>Krell Attuned</strong> trait. Increase Id Track by 2.</li>
+    <li><strong>Failure:</strong> Increase Id Track by 3 and suffer 3 Harm.</li>
+    <li><strong>Critical failure:</strong> The character falls into a coma and dies unless immediate medical care succeeds at difficulty 4.</li>
+  </ul>
+  <p><strong>Krell Attuned</strong> characters can interface with the Master Machine.</p>
+
+  <h4>The Master Machine</h4>
+  <p>The Master Machine is a cube twenty miles square, powered by 9,200 thermonuclear reactors, and self-maintaining.</p>
+  <p><strong>Using the machine:</strong> A Krell Attuned character may attempt to materialize an object or effect.</p>
+  <ul>
+    <li><strong>Difficulty:</strong> 1 for a small object, 3 for a vehicle, 5 for a building or large-scale effect.</li>
+    <li><strong>Roll:</strong> Mind + Science.</li>
+    <li><strong>Cost:</strong> Each success costs 1 Shadow Point, paid by the GM. On a failure, the GM gains 4 Shadow Points and the Id monster manifests.</li>
+  </ul>
+  <p><strong>Overloading the machine:</strong> To destroy the planet, a character must succeed at three <strong>Mind + Engineering</strong> checks, difficulty 4. Each failure adds 2 Shadow Points. After the third success, the planet is destroyed in <strong>six rounds</strong>. The C-57D must reach a safe distance.</p>
+
+  <h4>Krell Relics Table</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:60px;">d6</th><th>Relic</th><th>Effect</th><th>Id Risk</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Krell power cell</td><td>Powers a small device for one scene.</td><td>+1 Id Track when used.</td></tr>
+        <tr><td>2</td><td>Plastic educator headset</td><td>A portable version of the educator.</td><td>Difficulty 4; failure causes 3 Harm and +3 Id Track.</td></tr>
+        <tr><td>3</td><td>Krell scanner</td><td>Reveals the Id monster for one scene.</td><td>1 Shadow Point.</td></tr>
+        <tr><td>4</td><td>Matter replicator</td><td>Creates one object of difficulty 2 or less.</td><td>1 Shadow Point.</td></tr>
+        <tr><td>5</td><td>Krell transport monorail</td><td>Moves the party across the underground complex.</td><td>1 Shadow Point; attracts the monster.</td></tr>
+        <tr><td>6</td><td>Krell self-repair node</td><td>Repairs one ship system.</td><td>2 Shadow Points.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>The Id and Manifestation</h3>
+
+  <h4>Manifestation Stages</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Stage</th><th>Trigger</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>0 — Omen</td><td>1 Shadow Point</td><td>Lights flicker, power meters spike, footprints appear, animals flee.</td></tr>
+        <tr><td>1 — Sabotage</td><td>2 Shadow Points</td><td>A system fails, a door seals, the fence shorts, a crewman is isolated.</td></tr>
+        <tr><td>2 — Attack</td><td>3 Shadow Points</td><td>The monster harms an NPC or PC, destroys equipment, or breaches a barrier.</td></tr>
+        <tr><td>3 — Siege</td><td>5 Shadow Points</td><td>The monster besieges a location; the party must flee, banish it, or overload the machine.</td></tr>
+        <tr><td>4 — Banishment</td><td>Morbius accepts the truth, or the machine is overloaded</td><td>The monster disappears; Morbius suffers a fatal cerebral hemorrhage if he is the source.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>Revealing the Id Monster</h4>
+  <p>The Id monster is invisible until revealed. Methods include:</p>
+  <ul>
+    <li><strong>Particle-cannon sweep:</strong> A successful Gunnery check, difficulty 3, outlines the monster for one round.</li>
+    <li><strong>Force-field contact:</strong> The fence illuminates the monster but does not stop it.</li>
+    <li><strong>Plaster cast:</strong> A successful Investigation check, difficulty 2, creates a physical footprint.</li>
+    <li><strong>Krell scanner:</strong> A Krell relic reveals the monster for one scene.</li>
+    <li><strong>Altaira’s presence:</strong> The monster hesitates when Altaira is directly threatened; this is a narrative clue, not a mechanical weakness.</li>
+  </ul>
+
+  <h4>Banishing the Id Monster</h4>
+  <p>The monster cannot be killed by weapons. It can be banished by:</p>
+  <ul>
+    <li><strong>Morbius’s acceptance:</strong> Morbius must openly acknowledge that the monster is his own subconscious. This requires a <strong>Presence + Empathy</strong> check, difficulty 4, and costs Morbius his life.</li>
+    <li><strong>Overloading the Krell machine:</strong> The planet’s destruction removes the machine’s power.</li>
+    <li><strong>Destroying the plastic educator before Morbius uses it:</strong> This prevents Morbius from becoming attuned, but the Master Machine may still create manifestations from the crew’s collective Id.</li>
+  </ul>
+
+  <h3>Investigation and Mysteries</h3>
+  <p>The game uses a <strong>Mystery Board</strong> with three columns:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fact</th><th>Inference</th><th>Danger</th></tr></thead>
+      <tbody>
+        <tr><td>What is objectively true.</td><td>What the characters believe is true.</td><td>What will happen next if they do nothing.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Three-Clue Rule:</strong> Every important conclusion must have at least three clues. If the players are stuck, the GM should provide a clue through a new scene, a Robby observation, or a Krell power-meter spike.</p>
+
+  <div class="callout example">
+    <span class="callout-label">Example — The Bellerophon’s Fate</span>
+    <p><strong>Facts:</strong> the ship was vaporized; Quinn was torn apart; the footprint is a chimera; the power meters spike during attacks. <strong>Inference:</strong> something invisible and strong is connected to the Krell machine; Morbius is somehow involved. <strong>Danger:</strong> the monster will attack again. <strong>Clues:</strong> the plaster cast, the power-meter logs, Morbius’s nightmare, and Robby’s refusal to discuss the monster.</p>
+  </div>
+
+  <h3>Altair IV Hazards</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:60px;">d6</th><th>Hazard</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>High oxygen: an energy weapon or explosion starts a fire that spreads one zone per round.</td></tr>
+        <tr><td>2</td><td>Krell automated defense: a maintenance drone activates and treats the party as intruders.</td></tr>
+        <tr><td>3</td><td>Unstable ground: a character must make a Grace + Athletics check, difficulty 2, or fall 2 Harm.</td></tr>
+        <tr><td>4</td><td>Electrical storm: scanners and communications are at −1 die for one scene.</td></tr>
+        <tr><td>5</td><td>Id omen: a cold spot, a growl, or a footprint. The GM gains 1 Shadow Point.</td></tr>
+        <tr><td>6</td><td>Tame animal becomes agitated: the tiger or deer flees, revealing the monster’s approach.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============================================================
+     07 — CAMPAIGN FRAMES
+     ============================================================ -->
+<section id="campaigns">
+  <div class="sec-head">
+    <span class="sec-num">07</span>
+    <h2>Campaign Frames</h2>
+  </div>
+
+  <!-- BEFORE -->
+  <div class="frame">
+    <div class="frame-head">
+      <span class="frame-tag">Before</span>
+      <h3>The Bellerophon Years</h3>
+    </div>
+    <p><strong>Premise:</strong> The players are members of the Bellerophon expedition, twenty years before the C-57D arrives. They discover the Krell ruins, the plastic educator, and the first manifestation of the Id monster. The campaign ends with the destruction of the Bellerophon and the birth of Altaira.</p>
+    <p><strong>Central question:</strong> <em>What did the Bellerophon find, and who survived to bury it?</em></p>
+
+    <div class="act">
+      <h4>Act I — The Fourth World</h4>
+      <ul class="scene-list">
+        <li><b>Scene: Green Sky.</b> The Bellerophon lands. The crew establishes a base camp. Checks: Survival, Science, Investigation.</li>
+        <li><b>Scene: The Door in the Cliff.</b> A survey team finds a Krell entrance. The door responds to proximity, not force. Checks: Engineering, Investigation.</li>
+        <li><b>Scene: First Survey.</b> The party maps the nursery. Clues: Krell metal, unnatural geometry, a low power hum.</li>
+      </ul>
+    </div>
+
+    <div class="act">
+      <h4>Act II — The Nursery</h4>
+      <ul class="scene-list">
+        <li><b>Scene: The Educator.</b> The expedition captain attempts to use the plastic educator. The device kills him. Morbius insists on trying it. Checks: Medicine, Science, Presence.</li>
+        <li><b>Scene: Morbius’s Argument.</b> Morbius recovers with a doubled IQ. He argues that the expedition should stay. The crew votes to return to Earth. Checks: Persuade, Command.</li>
+        <li><b>Scene: First Omen.</b> A power meter spikes. A crewman reports a footprint in the dust. The GM gains 1 Shadow Point.</li>
+      </ul>
+    </div>
+
+    <div class="act">
+      <h4>Act III — The Night of the Id</h4>
+      <ul class="scene-list">
+        <li><b>Scene: The Fence.</b> The creature sabotages the camp. A crewman is killed. Checks: Gunnery, Engineering, Nerve.</li>
+        <li><b>Scene: The Vote.</b> The surviving crew prepares to launch. Morbius refuses to leave. Checks: Command, Persuade.</li>
+        <li><b>Scene: The Launch.</b> The Bellerophon is vaporized as the last three survivors try to lift off. Player characters may escape in an auxiliary craft, creating a <strong>Canon Divergence</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="callout gm">
+      <span class="callout-label">Branching</span>
+      <p>If the players prevent Morbius from using the educator, the Id monster may instead be a manifestation of the crew’s collective subconscious. If they destroy the educator, Morbius does not gain his increased IQ, but the Master Machine remains active.</p>
+    </div>
+  </div>
+
+  <!-- DURING -->
+  <div class="frame">
+    <div class="frame-head">
+      <span class="frame-tag purple">During</span>
+      <h3>The C-57D Incident</h3>
+    </div>
+    <p><strong>Premise:</strong> The players are the crew of the C-57D. They arrive at Altair IV, meet Morbius and Altaira, and uncover the truth of the Krell machine. The campaign recreates the film’s events with player agency.</p>
+    <p><strong>Central question:</strong> <em>Can the crew survive a monster that is inside one of them?</em></p>
+
+    <div class="act">
+      <h4>Act I — Arrival</h4>
+      <ul class="scene-list">
+        <li><b>Scene: Deceleration.</b> The crew straps into DC Stations. A character who is not strapped in risks injury. Checks: Body + Stamina.</li>
+        <li><b>Scene: The Scan.</b> The Krell machine scans the ship. Checks: Mind + Science, difficulty 4.</li>
+        <li><b>Scene: The Warning.</b> Morbius contacts the ship and warns them to leave.</li>
+        <li><b>Scene: Landing.</b> The C-57D lands. Robby arrives on his glider. Checks: Grace + Piloting.</li>
+        <li><b>Scene: The House.</b> Adams, Farman, and Ostrow meet Morbius and Altaira. Checks: Presence + Empathy.</li>
+      </ul>
+    </div>
+
+    <div class="act">
+      <h4>Act II — The House and the Krell</h4>
+      <ul class="scene-list">
+        <li><b>Scene: Dinner at the House.</b> Robby synthesizes food and drink. Altaira asks about human customs. Checks: Persuade, Empathy.</li>
+        <li><b>Scene: The Nursery.</b> Morbius shows the crew the plastic educator. Checks: Science, Investigation.</li>
+        <li><b>Scene: The Cube.</b> The party tours the Master Machine. The power meters are mostly blank; one is active. Checks: Mind + Science, difficulty 4.</li>
+        <li><b>Scene: Quinn’s Death.</b> Chief Quinn is torn apart. Checks: Investigation, Medicine.</li>
+        <li><b>Scene: The Footprint.</b> A plaster cast reveals a chimera. Checks: Mind + Investigation, difficulty 2.</li>
+        <li><b>Scene: The Fence.</b> The crew raises the force-field fence and mounts particle cannons. The monster attacks. Checks: Gunnery, Engineering, Nerve.</li>
+      </ul>
+    </div>
+
+    <div class="act">
+      <h4>Act III — Monsters from the Id</h4>
+      <ul class="scene-list">
+        <li><b>Scene: Ostrow’s Gambit.</b> Doc Ostrow uses the plastic educator. He dies, but reveals the truth: “Monsters from the Id.” Checks: Mind + Science, difficulty 4.</li>
+        <li><b>Scene: The Siege.</b> The monster breaks into the Krell nursery. The party must flee or make a stand. Checks: Command, Gunnery, Athletics.</li>
+        <li><b>Scene: The Choice.</b> Morbius must accept that the monster is his own. Altaira declares her love for Adams. Checks: Presence + Empathy, difficulty 4.</li>
+        <li><b>Scene: Overload.</b> Morbius instructs Adams to overload the Krell machine. Checks: Mind + Engineering, difficulty 4, three times.</li>
+        <li><b>Scene: Escape.</b> The C-57D flees as Altair IV explodes. Checks: Grace + Piloting.</li>
+      </ul>
+    </div>
+
+    <div class="act">
+      <h4>Canon Divergence Table</h4>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th style="width:60px;">d6</th><th>Divergence</th><th>Effect</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Morbius is arrested early.</td><td>The Id Pool increases; the monster attacks more aggressively.</td></tr>
+            <tr><td>2</td><td>Altaira is evacuated.</td><td>Morbius loses control; the GM gains 2 Shadow Points.</td></tr>
+            <tr><td>3</td><td>The educator is destroyed.</td><td>No new attunement; the monster remains tied to Morbius.</td></tr>
+            <tr><td>4</td><td>Robby is ordered to harm the monster.</td><td>Directive Conflict; Robby freezes or refuses.</td></tr>
+            <tr><td>5</td><td>The Master Machine is used.</td><td>The GM gains 3 Shadow Points; a new manifestation appears.</td></tr>
+            <tr><td>6</td><td>The planet is overloaded early.</td><td>Escape difficulty increases by 1; the crew has fewer rounds.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="callout gm">
+      <span class="callout-label">Endings</span>
+      <p><strong>Canon:</strong> Altair IV is destroyed; the C-57D escapes with Altaira and Robby.</p>
+      <p><strong>Pyrrhic:</strong> The crew escapes, but the planet is not destroyed. The United Planets quarantines the system.</p>
+      <p><strong>Failure:</strong> The monster wins. The campaign shifts to the “After” frame, with a new crew investigating the loss of the C-57D.</p>
+    </div>
+  </div>
+
+  <!-- AFTER -->
+  <div class="frame">
+    <div class="frame-head">
+      <span class="frame-tag amber">After</span>
+      <h3>The Altair Quarantine</h3>
+    </div>
+    <p><strong>Premise:</strong> Months after the destruction of Altair IV, the players are survivors, investigators, or a new United Planets team. The C-57D’s logs contain partial Krell data. Altaira is a political and scientific prize. Robby’s legal status is debated. A Krell signal is detected in the Altair system.</p>
+    <p><strong>Central question:</strong> <em>What do you do with what the Krell left behind?</em></p>
+
+    <div class="act">
+      <h4>Act I — The Inquiry</h4>
+      <ul class="scene-list">
+        <li><b>Scene: The Hearing.</b> The players testify before a United Planets board. Checks: Presence + Persuade, Presence + Deceive.</li>
+        <li><b>Scene: The Logs.</b> Scientists analyze the C-57D’s records. Checks: Mind + Science, difficulty 3.</li>
+        <li><b>Scene: The Press.</b> Reporters and politicians compete for Altaira’s story. Checks: Presence + Empathy.</li>
+      </ul>
+    </div>
+
+    <div class="act">
+      <h4>Act II — The Signal</h4>
+      <ul class="scene-list">
+        <li><b>Scene: The Quarantine Line.</b> The players cross the quarantine boundary. Checks: Grace + Piloting.</li>
+        <li><b>Scene: The Debris Field.</b> The party searches the remnants of Altair IV. Checks: Investigation, Science.</li>
+        <li><b>Scene: The Krell Seed.</b> A Krell installation is found on a moon or in the debris. It is still active. Checks: Engineering, Science.</li>
+      </ul>
+    </div>
+
+    <div class="act">
+      <h4>Act III — The Id Without a Body</h4>
+      <ul class="scene-list">
+        <li><b>Scene: The Seed Chamber.</b> The Krell seed begins to manifest Id phenomena from the crew’s subconscious. Checks: Nerve, Presence.</li>
+        <li><b>Scene: The Crew’s Dreams.</b> Each character faces a personalized omen. Checks: Id Track resistance.</li>
+        <li><b>Scene: The Choice.</b> The party can destroy the seed, contain it, or use it. Each choice has consequences for the United Planets.</li>
+      </ul>
+    </div>
+
+    <div class="callout gm">
+      <span class="callout-label">Endings</span>
+      <p><strong>Cover-Up:</strong> The United Planets suppresses the truth. The players gain status but lose Altaira’s trust.</p>
+      <p><strong>Disclosure:</strong> The truth is revealed. Public opinion turns against the Spacefleet.</p>
+      <p><strong>Quarantine:</strong> The seed is destroyed. The Altair system remains off-limits.</p>
+      <p><strong>The Return:</strong> Morbius’s Id survives in the Krell seed. A new monster is born.</p>
+    </div>
+  </div>
+
+  <!-- OPTIONAL -->
+  <div class="frame">
+    <div class="frame-head">
+      <span class="frame-tag red">Optional</span>
+      <h3>The Last Night of the Krell</h3>
+    </div>
+    <p><strong>Premise:</strong> The players are Krell citizens experiencing the final night of their civilization through a memory recorded in the Master Machine. This is a horror one-shot.</p>
+    <div class="callout warn">
+      <span class="callout-label">Rules</span>
+      <p>Id Track starts at 8. Ego Points are unavailable. Every roll must include at least one Id die. The goal is to survive until dawn or transmit a warning. The scenario ends with the Krell extinction and the machine’s creation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     08 — GM TOOLKIT
+     ============================================================ -->
+<section id="toolkit">
+  <div class="sec-head">
+    <span class="sec-num">08</span>
+    <h2>GM Toolkit</h2>
+  </div>
+
+  <h3>Random Tables</h3>
+
+  <h4>d6 Krell Relic Effects</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:60px;">d6</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>The relic activates a hidden Krell maintenance drone.</td></tr>
+        <tr><td>2</td><td>The relic shows a brief vision of the Krell extinction. +1 Id Track.</td></tr>
+        <tr><td>3</td><td>The relic repairs a broken device, but draws power from the nearest ship system.</td></tr>
+        <tr><td>4</td><td>The relic emits a signal that attracts the Id monster.</td></tr>
+        <tr><td>5</td><td>The relic contains a fragment of a Krell personality. It speaks once, then fades.</td></tr>
+        <tr><td>6</td><td>The relic is a trap: it triggers a Krell defense and then self-destructs.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>d6 Id Manifestation Signs</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:60px;">d6</th><th>Sign</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Cold spot; breath fogs.</td></tr>
+        <tr><td>2</td><td>Power meters spike.</td></tr>
+        <tr><td>3</td><td>Footprint appears in dust.</td></tr>
+        <tr><td>4</td><td>Low growl; animals flee.</td></tr>
+        <tr><td>5</td><td>Steel shutters rattle.</td></tr>
+        <tr><td>6</td><td>Invisible force tears a wall.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>d6 Morbius House Rooms</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:60px;">d6</th><th>Room</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Dining room: Robby serves synthesized food.</td></tr>
+        <tr><td>2</td><td>Laboratory: Krell relics and Morbius’s notes.</td></tr>
+        <tr><td>3</td><td>Library: books and tape reels on philology.</td></tr>
+        <tr><td>4</td><td>Pool: Altaira’s swimming pool.</td></tr>
+        <tr><td>5</td><td>Garden: deer, tiger, and purple trees.</td></tr>
+        <tr><td>6</td><td>Security room: steel-shutter controls.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>d6 Ship Damage</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:60px;">d6</th><th>Damage</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Scanner glitch.</td></tr>
+        <tr><td>2</td><td>Fence short.</td></tr>
+        <tr><td>3</td><td>DC station fault.</td></tr>
+        <tr><td>4</td><td>Communications static.</td></tr>
+        <tr><td>5</td><td>Engine power drop.</td></tr>
+        <tr><td>6</td><td>Hull breach.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h4>d6 Adventure Seeds by Era</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:110px;">Era</th><th style="width:60px;">d6</th><th>Seed</th></tr></thead>
+      <tbody>
+        <tr><td>Before</td><td>1</td><td>The captain wants to use the educator; the crew must decide whether to stop him.</td></tr>
+        <tr><td>Before</td><td>2</td><td>A survey team finds a Krell nursery that is still active.</td></tr>
+        <tr><td>Before</td><td>3</td><td>Morbius argues that the expedition should stay; a vote is called.</td></tr>
+        <tr><td>During</td><td>1</td><td>Quinn’s murder must be solved before the monster strikes again.</td></tr>
+        <tr><td>During</td><td>2</td><td>The fence fails, and the crew must repair it under attack.</td></tr>
+        <tr><td>During</td><td>3</td><td>Altaira asks the crew to take her to Earth.</td></tr>
+        <tr><td>After</td><td>1</td><td>A United Planets hearing threatens to blame the crew for Altair IV’s destruction.</td></tr>
+        <tr><td>After</td><td>2</td><td>A salvage crew finds a Krell artifact in the debris field.</td></tr>
+        <tr><td>After</td><td>3</td><td>Robby’s legal status is challenged; a Krell data core is found in his memory.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>NPCs</h3>
+
+  <div class="grid2">
+    <!-- Morbius -->
+    <div class="npc">
+      <h4>Dr. Edward Morbius</h4>
+      <span class="role">Philologist · Krell Attuned</span>
+      <div class="statgrid">
+        <div class="stat"><b>2</b><span>Body</span></div>
+        <div class="stat"><b>1</b><span>Grace</span></div>
+        <div class="stat purple"><b>5</b><span>Mind</span></div>
+        <div class="stat"><b>3</b><span>Presence</span></div>
+        <div class="stat red"><b>7</b><span>Id Track</span></div>
+        <div class="stat amber"><b>6</b><span>Id Pool</span></div>
+      </div>
+      <dl>
+        <div><dt>Skills</dt><dd>Science 3, Investigation 3, Engineering 2, Command 2, Deceive 1</dd></div>
+        <div><dt>Id</dt><dd>5</dd></div>
+        <div><dt>Conscious</dt><dd>“Understand the Krell.”</dd></div>
+        <div><dt>Forbidden</dt><dd>“Keep Altaira with me forever.”</dd></div>
+        <div><dt>Special</dt><dd>Krell Attuned.</dd></div>
+      </dl>
+    </div>
+
+    <!-- Altaira -->
+    <div class="npc">
+      <h4>Altaira Morbius</h4>
+      <span class="role">Altairan Ward · Nineteen</span>
+      <div class="statgrid">
+        <div class="stat"><b>2</b><span>Body</span></div>
+        <div class="stat"><b>3</b><span>Grace</span></div>
+        <div class="stat"><b>2</b><span>Mind</span></div>
+        <div class="stat purple"><b>4</b><span>Presence</span></div>
+        <div class="stat"><b>3</b><span>Id</span></div>
+        <div class="stat"><b>2</b><span>Id Track</span></div>
+      </div>
+      <dl>
+        <div><dt>Skills</dt><dd>Empathy 2, Athletics 1, Science 1, Persuade 1</dd></div>
+        <div><dt>Conscious</dt><dd>“Learn what it means to be human.”</dd></div>
+        <div><dt>Forbidden</dt><dd>“Never leave my father.”</dd></div>
+      </dl>
+    </div>
+
+    <!-- Robby -->
+    <div class="npc">
+      <h4>Robby the Robot</h4>
+      <span class="role">Household Servant · Model Unknown</span>
+      <div class="statgrid">
+        <div class="stat"><b>5</b><span>Body</span></div>
+        <div class="stat"><b>2</b><span>Grace</span></div>
+        <div class="stat"><b>3</b><span>Mind</span></div>
+        <div class="stat"><b>2</b><span>Presence</span></div>
+      </div>
+      <dl>
+        <div><dt>Skills</dt><dd>Robotics 3, Science 2, Engineering 2, Medicine 1</dd></div>
+        <div><dt>Directives</dt><dd>Obey Morbius; serve the household; assist the Earthmen; never harm a human.</dd></div>
+      </dl>
+    </div>
+
+    <!-- Adams -->
+    <div class="npc">
+      <h4>Commander John J. Adams</h4>
+      <span class="role">Commanding Officer · C-57D</span>
+      <div class="statgrid">
+        <div class="stat"><b>3</b><span>Body</span></div>
+        <div class="stat"><b>2</b><span>Grace</span></div>
+        <div class="stat"><b>3</b><span>Mind</span></div>
+        <div class="stat purple"><b>4</b><span>Presence</span></div>
+        <div class="stat"><b>2</b><span>Id</span></div>
+      </div>
+      <dl>
+        <div><dt>Skills</dt><dd>Command 3, Piloting 2, Gunnery 2, Investigation 1</dd></div>
+        <div><dt>Conscious</dt><dd>“Bring my crew home.”</dd></div>
+        <div><dt>Forbidden</dt><dd>“I must never be seen as weak.”</dd></div>
+      </dl>
+    </div>
+
+    <!-- Ostrow -->
+    <div class="npc">
+      <h4>Lieutenant “Doc” Ostrow</h4>
+      <span class="role">Medical Officer · C-57D</span>
+      <div class="statgrid">
+        <div class="stat"><b>2</b><span>Body</span></div>
+        <div class="stat"><b>2</b><span>Grace</span></div>
+        <div class="stat purple"><b>4</b><span>Mind</span></div>
+        <div class="stat"><b>2</b><span>Presence</span></div>
+        <div class="stat"><b>3</b><span>Id</span></div>
+      </div>
+      <dl>
+        <div><dt>Skills</dt><dd>Medicine 3, Investigation 2, Science 2</dd></div>
+        <div><dt>Conscious</dt><dd>“Explain the unknown.”</dd></div>
+        <div><dt>Forbidden</dt><dd>“I will risk myself for knowledge.”</dd></div>
+      </dl>
+    </div>
+
+    <!-- Farman -->
+    <div class="npc">
+      <h4>Lieutenant Jerry Farman</h4>
+      <span class="role">First Officer · C-57D</span>
+      <div class="statgrid">
+        <div class="stat"><b>3</b><span>Body</span></div>
+        <div class="stat"><b>3</b><span>Grace</span></div>
+        <div class="stat"><b>2</b><span>Mind</span></div>
+        <div class="stat"><b>2</b><span>Presence</span></div>
+        <div class="stat"><b>3</b><span>Id</span></div>
+      </div>
+      <dl>
+        <div><dt>Skills</dt><dd>Piloting 2, Gunnery 2, Persuade 1</dd></div>
+        <div><dt>Conscious</dt><dd>“Keep the mission on course.”</dd></div>
+        <div><dt>Forbidden</dt><dd>“I want the command I was denied.”</dd></div>
+      </dl>
+    </div>
+
+    <!-- Quinn -->
+    <div class="npc">
+      <h4>Chief Engineer Quinn</h4>
+      <span class="role">Chief Engineer · C-57D</span>
+      <div class="statgrid">
+        <div class="stat"><b>3</b><span>Body</span></div>
+        <div class="stat"><b>2</b><span>Grace</span></div>
+        <div class="stat"><b>3</b><span>Mind</span></div>
+        <div class="stat"><b>2</b><span>Presence</span></div>
+        <div class="stat"><b>2</b><span>Id</span></div>
+      </div>
+      <dl>
+        <div><dt>Skills</dt><dd>Engineering 3, Stamina 2</dd></div>
+      </dl>
+    </div>
+
+    <!-- Cook -->
+    <div class="npc">
+      <h4>Cookie</h4>
+      <span class="role">Cook · C-57D</span>
+      <div class="statgrid">
+        <div class="stat"><b>2</b><span>Body</span></div>
+        <div class="stat"><b>2</b><span>Grace</span></div>
+        <div class="stat"><b>2</b><span>Mind</span></div>
+        <div class="stat"><b>3</b><span>Presence</span></div>
+        <div class="stat"><b>2</b><span>Id</span></div>
+      </div>
+      <dl>
+        <div><dt>Skills</dt><dd>Persuade 2, Survival 2, Sneak 1</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <h3>Bestiary</h3>
+  <div class="grid3">
+    <div class="npc">
+      <h4>Monster from the Id</h4>
+      <span class="role">Manifestation · Invisible</span>
+      <div class="statgrid">
+        <div class="stat red"><b>5</b><span>Threat</span></div>
+        <div class="stat red"><b>3</b><span>Harm</span></div>
+      </div>
+      <p style="font-size:.84rem;"><strong>Traits:</strong> Invisible; immune to physical weapons; revealed by particle beams, force fields, Krell scanners, or plaster casts; can spend Shadow Points to act; cannot be killed by gunfire.</p>
+      <p style="font-size:.84rem;"><strong>Banishment:</strong> Morbius’s acceptance, Krell machine overload, or destruction of the plastic educator before attunement.</p>
+    </div>
+    <div class="npc">
+      <h4>Krell Maintenance Drone</h4>
+      <span class="role">Automaton · Non-Sentient</span>
+      <div class="statgrid">
+        <div class="stat amber"><b>2</b><span>Threat</span></div>
+        <div class="stat amber"><b>2</b><span>Harm</span></div>
+      </div>
+      <p style="font-size:.84rem;"><strong>Traits:</strong> Non-sentient; repairs Krell machinery; treats intruders as malfunctions; can be disabled with Engineering, difficulty 3.</p>
+    </div>
+    <div class="npc">
+      <h4>Altairian Tiger</h4>
+      <span class="role">Animal · Tame</span>
+      <div class="statgrid">
+        <div class="stat"><b>2</b><span>Threat</span></div>
+        <div class="stat"><b>2</b><span>Harm</span></div>
+      </div>
+      <p style="font-size:.84rem;"><strong>Traits:</strong> Tame around Altaira and Morbius; becomes agitated near the Id monster; flees from danger unless cornered.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     09 — APPENDICES
+     ============================================================ -->
+<section id="appendix">
+  <div class="sec-head">
+    <span class="sec-num">09</span>
+    <h2>Appendices</h2>
+  </div>
+
+  <h3>Character Sheet Outline</h3>
+  <div class="panel">
+    <ul>
+      <li><strong>Name:</strong></li>
+      <li><strong>Role:</strong></li>
+      <li><strong>Aptitudes:</strong> Body / Grace / Mind / Presence</li>
+      <li><strong>Skills:</strong></li>
+      <li><strong>Ego Points:</strong></li>
+      <li><strong>Id Rating:</strong></li>
+      <li><strong>Id Track:</strong> 0–10</li>
+      <li><strong>Conscious Drive:</strong></li>
+      <li><strong>Forbidden Drive:</strong></li>
+      <li><strong>Harm Track:</strong> 0–6</li>
+      <li><strong>Gear:</strong></li>
+      <li><strong>Notes:</strong></li>
+    </ul>
+  </div>
+
+  <h3>C-57D Record Sheet</h3>
+  <div class="panel">
+    <ul>
+      <li><strong>Hull:</strong> 6</li>
+      <li><strong>Systems:</strong> Q-G Drive / DC Stations / Scanner / Communicator / Force-Field Fence / Particle Cannons / Landing Gear</li>
+      <li><strong>Crew:</strong></li>
+      <li><strong>Power:</strong></li>
+      <li><strong>Damage:</strong></li>
+    </ul>
+  </div>
+
+  <h3>Glossary</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th style="width:170px;">Term</th><th>Definition</th></tr></thead>
+      <tbody>
+        <tr><td>DC Station</td><td>Deceleration tube; protects the crew during the transition from high-speed travel.</td></tr>
+        <tr><td>Ego Point</td><td>A resource for extra effort, resistance, and rerolls.</td></tr>
+        <tr><td>Id</td><td>The unconscious drive; rated 1–5.</td></tr>
+        <tr><td>Id Track</td><td>A measure of how close a character is to an Id Break.</td></tr>
+        <tr><td>Krell Attuned</td><td>A character who has used the plastic educator and can interface with the Master Machine.</td></tr>
+        <tr><td>Q-G Drive</td><td>Quanto-gravitic drive; the C-57D’s faster-than-light propulsion system.</td></tr>
+        <tr><td>Shadow Point</td><td>The GM’s resource for manifestations, omens, and sabotage.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Sources Consulted</h3>
+  <div class="panel">
+    <ul>
+      <li><em>Forbidden Planet</em> plot and production details, Wikipedia.</li>
+      <li><em>Forbidden Planet</em> entry, SF Encyclopedia.</li>
+      <li>“Another One of Them New Worlds: Revisiting Forbidden Planet,” Reactor.</li>
+      <li>Robby the Robot, Wikipedia.</li>
+      <li>“Forbidden Planet: Images of the Krell Computer Complex,” University of Michigan.</li>
+      <li>Altair IV environmental details, OAPEN.</li>
+      <li>C-57D crew and ship details, secondary campaign references.</li>
+    </ul>
+    <div class="callout film" style="margin-bottom:0;">
+      <span class="callout-label">Film Facts Cited in This Outline</span>
+      <p>The C-57D’s 16-light-year, 378-day voyage and DC stations; Altair IV’s gravity, atmosphere, green sky, and purple vegetation; the Krell Master Machine’s size, reactors, and self-maintenance; Robby’s strength, synthesis, languages, and refusal to kill the Id monster; the Id monster’s invisibility, leonine form, and connection to Morbius’s subconscious; Morbius’s use of the plastic educator and his daughter’s upbringing on Altair IV.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-mark">FORBIDDEN PLANET · MONSTERS FROM THE ID</div>
+  <p>A tabletop roleplaying game of the Krell Reach. United Planets Spacefleet cruiser C-57D, Altair IV, sixteen light-years from Earth.</p>
+  <p>“We are all monsters from the Id.”</p>
+</footer>
+
+<script>
+/* ============================================================
+   NAV SCROLL-SPY
+   ============================================================ */
+(function(){
+  const sections = document.querySelectorAll('main section[id]');
+  const links = document.querySelectorAll('.toc a');
+  if(!sections.length || !links.length) return;
+
+  const map = new Map();
+  links.forEach(a => {
+    const id = a.getAttribute('href').slice(1);
+    if(id) map.set(id, a);
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        links.forEach(a => a.classList.remove('active'));
+        const link = map.get(entry.target.id);
+        if(link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+  sections.forEach(s => obs.observe(s));
+})();
+
+/* ============================================================
+   EGO / ID DICE ROLLER
+   ============================================================ */
+(function(){
+  const rollBtn = document.getElementById('rollBtn');
+  const diceOut = document.getElementById('diceOut');
+  if(!rollBtn || !diceOut) return;
+
+  const diceInput = document.getElementById('diceCount');
+  const idInput = document.getElementById('idCount');
+
+  function makeDie(value, isId){
+    const d = document.createElement('div');
+    const success = isId ? value >= 5 : value >= 4;
+    const dark = isId && value === 6;
+    d.className = 'die' + (isId ? ' id-die' : '') + (success ? ' success' : '') + (dark ? ' dark' : '');
+    d.textContent = value;
+    d.setAttribute('aria-label', (isId ? 'Id die ' : 'die ') + value + (dark ? ', dark success' : success ? ', success' : ''));
+    return d;
+  }
+
+  rollBtn.addEventListener('click', () => {
+    const base = Math.max(1, Math.min(12, parseInt(diceInput.value, 10) || 1));
+    const id = Math.max(0, Math.min(6, parseInt(idInput.value, 10) || 0));
+
+    diceOut.innerHTML = '';
+    let successes = 0;
+    let darkSuccesses = 0;
+
+    for(let i = 0; i < base; i++){
+      const v = 1 + Math.floor(Math.random() * 6);
+      if(v >= 4) successes++;
+      diceOut.appendChild(makeDie(v, false));
+    }
+
+    for(let i = 0; i < id; i++){
+      const v = 1 + Math.floor(Math.random() * 6);
+      if(v >= 5) successes++;
+      if(v === 6) darkSuccesses++;
+      diceOut.appendChild(makeDie(v, true));
+    }
+
+    const summary = document.createElement('div');
+    summary.className = 'roll-summary';
+    let text = '<strong>' + successes + '</strong> success' + (successes === 1 ? '' : 'es');
+    if(darkSuccesses > 0){
+      text += ' · <span class="dark">' + darkSuccesses + ' Dark Success' + (darkSuccesses > 1 ? 'es' : '') + '</span> — GM gains ' + darkSuccesses + ' Shadow Point' + (darkSuccesses > 1 ? 's' : '');
+    }
+    summary.innerHTML = text;
+    diceOut.appendChild(summary);
+  });
+
+  /* initial roll on load */
+  rollBtn.click();
+})();
+</script>
+</body>
+</html>
